@@ -15,7 +15,7 @@ As someone who has bought a lot of books but hasn't read them yet, I want to tra
 **Goal:** let people track their reading progress on current books and keep a history of the books they've finished.
 
 ## Link to Presentation
-https://www.figma.com/proto/XowQLJ5sdfzAu6UISWn6Qr/dymanic-web-midterm?node-id=1-2&viewport=45%2C367%2C0.07&t=IlxK3395bsis2gnV-1&scaling=contain&content-scaling=fixed&page-id=0%3A1
+https://www.figma.com/deck/oMFJ4qTcEY4lc6aklnjmDW
 
 ## Features
 
@@ -50,70 +50,71 @@ You need **two terminal tabs**:
    ```
 4. Open the link!!
 
-## Props vs. Context
-I decided to props because in all honesty, I would get confused when we would prop drill and certain components had different nanes for the same thing. For example, the edit function changes names when it gets passed down to its children. In App.jsx its EditBookById, but when BookList.jsx gets the function its onEdit. 
 
 ## Developer Checklist
 
 ### Before (my plan)
 
-**Active page**
+Moving the books out of `App` and into Redux, the same way we did the todo list in Week 14.
 
+- [ ] **Set up Redux**
+  - [ ] Make a store (`store.js`)
+  - [ ] Make a books slice (`features/booksSlice.js`)
+- [ ] **Load books**
+  - [ ] Requests
+    - [ ] A `fetchBooks` thunk that sends a `GET` request
+  - [ ] State
+    - [ ] `items` in the slice instead of `useState` in `App`
+  - [ ] Display
+    - [ ] `App` uses `useSelector` to get the books
 - [ ] **Add a book**
   - [ ] Requests
-    - [ ] Send a `POST` request to save the new book
-  - [ ] Inputs (in `createBook`)
-    - [ ] Title input
-    - [ ] Total number of pages input
-    - [ ] Current page input (optional)
-    - [ ] Automatically set the new book as active
+    - [ ] An `addBook` thunk that sends a `POST` request
   - [ ] State
-    - [ ] One piece of state for each input
+    - [ ] Push the new book into `items` when the request works
   - [ ] Display
-    - [ ] Book data is passed down as props to `bookEdit` and passed up to `bookList`
-- [ ] **Update pages read**
+    - [ ] `BookCreate` dispatches `addBook` instead of calling `onCreate`
+- [ ] **Edit a book**
   - [ ] Requests
-    - [ ] Send a `PATCH` request to update the book
-  - [ ] Inputs (in `EditBook`)
-    - [ ] When progress reaches 100%, move the book to the Finished tab
+    - [ ] An `editBook` thunk that sends a `PUT` request
   - [ ] State
-    - [ ] Use the state passed from `addBook`
-  - [ ] Display
-    - [ ] Used by `addBook`
+    - [ ] Swap the old book for the one the server sends back
 - [ ] **Finish a book**
-  - [ ] State
-    - [ ] If progress is under 100%, set `finished: false`
-- [ ] **Delete a book**
-  - [ ] Ask for confirmation before deleting
   - [ ] Requests
-    - [ ] Send a `DELETE` request
-  - [ ] State
-    - [ ] Use the state passed from `addBook` to remove the book
+    - [ ] A `toggleFinished` thunk that flips `done`
   - [ ] Display
-    - [ ] Delete button lives inside the parent `bookItem`
-
-**Finished page**
-
-- [ ] list of all finished (based on finished state)
+    - [ ] The checkbox dispatches `toggleFinished`
+- [ ] **Delete a book**
+  - [ ] Requests
+    - [ ] A `removeBook` thunk that sends a `DELETE` request
+  - [ ] State
+    - [ ] Filter the book out of `items`
+- [ ] **Swap `useState` for `useSelector` + `useDispatch`**
 
 ### After (what I actually had to do)
-- [ ] create piece of state to track if create modal would be showing
-- [ ] create error states of all the forms 
-- [ ] condense useStates into one object for all inputs --> create new component for form field
-- [ ] style everything to look more book-like
-- [ ] add a progress bar that used current_page and total_pages
-- [ ] change all original names of components
 
+- [x] Everything above, plus:
+- [x] Install `@reduxjs/toolkit` and `react-redux` (I forgot this was its own step)
+- [x] Wrap `<App />` in `<Provider store={store}>` in `main.jsx`, or nothing can reach the store
+- [x] Write `extraReducers` for **pending / fulfilled / rejected** on every thunk, not just the happy one
+- [x] Track the request, not just the data: `isLoading`, `isSaving`, `error`, and `savingIds` so only the checkbox I clicked gets disabled
+- [x] Use `getState` inside `editBook` so the form only sends what changed, but the server still gets the whole book (PUT replaces)
+- [x] Use `.unwrap()` in `BookCreate` and `BookItem` so my forms still show their error messages when a save fails
+- [x] Use `createSelector` for the reading and finished lists so they don't re-render for nothing
+- [x] Take the props out of `BookList` and `FinishedList`; they read the store themselves now
+- [x] Keep the filter and the create modal as local state in `App`, since nobody else needs them
+- [x] Fix the checkbox crash: `const current_page` had slipped onto the end of a comment, so it was never defined
+- [x] Tell Vite to ignore `db.json` so the page stops reloading every time json-server saves (this is why Redux DevTools only showed the first few actions)
 
 ### The Gap
-<!-- What did I forget? Compare the two lists. -->
-- Something that I didn't necessarily write in my list was how I would make values 'undefined' when thats not the same as '' or just 0 or false. Another thing I forgot was to make sure all my forms had error messages that someone could read to understand what went wrong. On that note, I also had to come up with edge cases of like if a user inputs X current page and X total of pages for a book for onCreate, then it should automatically go to the finished list. I think just coming up with edge cases for when the 'happy path' isn't taken is something I didn't think about until the end. 
+
+- My plan was really just the "happy path": make a thunk, dispatch it, done. What I forgot was everything around it. Every thunk has three outcomes, not one, so I had to decide what the app does while it's loading and when it fails, not just when it works.
+- I also forgot the setup steps that aren't "features" at all, like installing the packages, the `Provider`, and the Vite setting. None of them show up on screen, but nothing works without them.
+- Moving to Redux didn't mean moving *everything* to Redux. I first thought every `useState` would go into the store, but things like what you're typing in a form or whether the modal is open only matter to one component, so they stayed local.
+- Moving the code is also how I found a bug I didn't know I had. The checkbox had been broken since the midterm because a line ended up inside a comment.
 
 ## Notes / Reflection
 
-<!-- What did you learn? What was hard? What would you do next? -->
-Something I learned was establishing a set plan before starting to code. I think I began the project with a loose idea of what I wanted to do requirement wise. I think I should have thought more about how I wanted the UI to look like because in the middle, I wanted to add a modal to the app, but had to restructure everything. 
+Honestly I had so many things I forgot to do, even though I spent a decent amount of time thinking about how I wanted to approach this project. One of the primary things I had to learn was that Redux isn't just a different place to put `useState`. It changes who is responsible for what. Before, `App` held the books, talked to the server, and passed functions down as props (which already confused me in the midterm because the same function had a different name in every component). Now the components just ask for something to happen, the thunk talks to the server, and the slice updates the store.
 
-Something else that was hard was breaking down the components to its children. For example after Thursday's class where we could be use controlled inputs and validation, I implemented this into my project, but the components became so long so I broke ut ip into the actual create modal, to form, to even the input. In a sense, thinking about thses things atomically was something I had to adapt to both technically, but also mentally. 
-
-If I had time to do more, something I would want to try doing is make a disabled/active state for buttons, maybe find a public api that had the book cover or titles and then maybe forms could auto-fill. Additioanlly, something I would want to do next is to create a way to sort finished books by title (a-z) or date finished. 
+If I had more time, I would convert the project to TypeScript so typos in things like `current_page` vs `currentPage` get caught before they break anything. I would also still like to add sorting for finished books (A–Z or by date finished) and pull book covers from a public API so the add form could auto-fill.

@@ -3,11 +3,7 @@ import * as api from '../api'
 
 const SERVER_DOWN = 'Could not reach the server. Is `npm run server` running?'
 
-// ---------------------------------- the thunks
-// createAsyncThunk takes a type prefix and a function that returns a promise.
-// It dispatches THREE actions for us as the promise moves:
-// pending, fulfilled, rejected. Whatever we return ends up in action.payload
-// of the fulfilled action.
+//  the thunks
 
 export const fetchBooks = createAsyncThunk('books/fetchBooks', async () => {
   return await api.fetchBooks()
