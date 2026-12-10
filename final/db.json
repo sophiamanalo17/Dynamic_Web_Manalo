@@ -1,0 +1,112 @@
+{
+  "books": [
+    {
+      "title": "ways of seeing",
+      "author": "John Berger",
+      "done": true,
+      "current_page": 166,
+      "total_pages": 166,
+      "id": 1,
+      "finished_date": "2026-12-09T02:29:09.416Z"
+    },
+    {
+      "title": "Castle Gripsholm",
+      "author": "Kurt Tucholsky",
+      "done": true,
+      "current_page": 127,
+      "total_pages": 127,
+      "id": 2,
+      "finished_date": "2026-12-09T02:34:17.329Z"
+    },
+    {
+      "title": "Abigail",
+      "author": "Magda Szabo",
+      "done": true,
+      "current_page": 100,
+      "total_pages": 100,
+      "id": 3,
+      "finished_date": "2026-10-26T02:22:56.228Z"
+    },
+    {
+      "title": "Annie John",
+      "author": "Jamaica Kincaid",
+      "done": true,
+      "current_page": 157,
+      "total_pages": 157,
+      "id": 4,
+      "finished_date": "2026-10-27T00:55:09.645Z"
+    },
+    {
+      "title": "hi",
+      "author": "test",
+      "done": true,
+      "current_page": 20,
+      "total_pages": 20,
+      "finished_date": "2026-10-27T01:16:42.384Z",
+      "id": 5
+    },
+    {
+      "title": "we",
+      "author": "be",
+      "done": true,
+      "current_page": 2,
+      "total_pages": 2,
+      "finished_date": "2026-10-27T11:25:36.343Z",
+      "id": 6
+    },
+    {
+      "title": "author",
+      "author": "me",
+      "done": true,
+      "current_page": 100,
+      "total_pages": 100,
+      "finished_date": "2026-10-27T12:47:42.128Z",
+      "id": 7
+    },
+    {
+      "title": "sophialeanomanalo",
+      "author": "me",
+      "done": true,
+      "current_page": 302,
+      "total_pages": 302,
+      "finished_date": "2026-12-09T02:29:43.487Z",
+      "id": 8
+    },
+    {
+      "title": "class",
+      "author": "nyu",
+      "done": false,
+      "current_page": 3,
+      "total_pages": 532,
+      "finished_date": null,
+      "id": 9
+    },
+    {
+      "title": "te",
+      "author": "me",
+      "done": true,
+      "current_page": 224,
+      "total_pages": 224,
+      "finished_date": "2026-12-09T02:36:13.079Z",
+      "id": 10
+    },
+    {
+      "title": "asmr",
+      "author": "sop",
+      "done": true,
+      "current_page": 421,
+      "total_pages": 421,
+      "finished_date": "2026-12-09T02:37:20.668Z",
+      "id": 11
+    },
+    {
+      "title": "helloo",
+      "author": "goodbye",
+      "done": true,
+      "current_page": 324,
+      "total_pages": 324,
+      "finished_date": "2026-12-09T02:36:48.684Z",
+      "id": 12
+    }
+  ]
+}
